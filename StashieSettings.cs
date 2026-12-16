@@ -21,7 +21,14 @@ public class StashieSettings : ISettings
     [Menu("Debug Inspect Items", "Inspect inventory items as ItemFilterLibrary items.")]
     public ToggleNode InspectInventoryItems { get; set; } = new(false);
 
-    [Menu("Extra Delay", "Delay to wait after each inventory clearing attempt(in ms).")]
+    [Menu("Enable Bulk Stash",
+        "Uses ctrl+right click to stash multiple currency or fragment items at once.")]
+    public ToggleNode EnableBulkStash { get; set; } = new(false);
+
+    [Menu("Clearing attempts")] public RangeNode<int> Attempts { get; set; } = new(3, 1, 5);
+
+    [Menu("Extra Delay",
+        "Delay to wait after each inventory clearing attempt (in ms).\nAlso used as delay between switching stash tabs.")]
     public RangeNode<int> ExtraDelay { get; set; } = new(25, 0, 2000);
 
     [Menu("Stashing Cancel Timer", "Time to wait while stashing before canceling (in ms).")]
@@ -45,6 +52,13 @@ public class StashieSettings : ISettings
     [Menu("Keep Highest TP Scroll Stack")] public ToggleNode KeepHighestTPStack { get; set; } = new(false);
 
     [Menu("Keep Highest ID Scroll Stack")] public ToggleNode KeepHighestIDStack { get; set; } = new(false);
+
+    [Menu("Show Ignored Cells", "Draws a small lock icon on every inventory slot ticked in the ignore matrix.")]
+    public ToggleNode ShowIgnoredCells { get; set; } = new(false);
+
+    [Menu("Toggle Ignored Cell Hotkey",
+        "Hover an inventory slot and press to tick/untick it in the ignore matrix.\nOver an item, toggles all cells the item covers.")]
+    public HotkeyNodeV2 ToggleIgnoredCellHotkey { get; set; } = new(Keys.None);
 
     public int[,] IgnoredCells { get; set; } = new int[5, 12];
 

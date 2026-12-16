@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using ExileCore2;
 using ExileCore2.Shared;
@@ -125,7 +126,7 @@ internal class StashTabNameCoRoutine
 
             _counterStashTabNamesCoroutine++;
             var cachedNames = Main.Settings.AllStashNames;
-            var realNames = stashPanel.AllStashNames;
+            var realNames = stashPanel.Inventories.Select(inventory => inventory.TabName).ToList();
 
             if (realNames.Count + 1 != cachedNames.Count)
             {

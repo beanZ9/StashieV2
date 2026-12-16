@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Stashie.Classes;
 using static ExileCore2.PoEMemory.MemoryObjects.ServerInventory;
 
@@ -37,7 +38,8 @@ internal class Utility
         {
             StashieCore.Main.Settings.TabToVisitWhenDone.Max =
                 (int)StashieCore.Main.GameController.Game.IngameState.IngameUi.StashElement.TotalStashes - 1;
-            var names = StashieCore.Main.GameController.Game.IngameState.IngameUi.StashElement.AllStashNames;
+            var names = StashieCore.Main.GameController.Game.IngameState.IngameUi.StashElement.Inventories
+                .Select(x => x.TabName).ToList();
             StashTabNameCoRoutine.UpdateStashNames(names);
         }
         catch (Exception e)

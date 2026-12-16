@@ -78,10 +78,9 @@ internal class ActionCoRoutine
     {
         var cursorPosPreMoving = Input.ForceMousePosition;
 
-        //try stashing items 3 times
         var originTab = ActionsHandler.GetIndexOfCurrentVisibleTab();
         await FilterManager.ParseItems();
-        for (var tries = 0; tries < 3 && Main.DropItems.Count > 0; ++tries)
+        for (var tries = 0; tries < Main.Settings.Attempts && Main.DropItems.Count > 0; ++tries)
         {
             if (Main.DropItems.Count > 0)
                 await ActionsHandler.StashItemsIncrementer();

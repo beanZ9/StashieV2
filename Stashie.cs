@@ -54,6 +54,8 @@ public class StashieCore : BaseSettingsPlugin<StashieSettings>
         Input.RegisterKey(Settings.DropHotkey);
 
         Settings.DropHotkey.OnValueChanged += () => { Input.RegisterKey(Settings.DropHotkey); };
+        Input.RegisterKey(Settings.ToggleIgnoredCellHotkey.Value);
+        Settings.ToggleIgnoredCellHotkey.OnValueChanged += () => { Input.RegisterKey(Settings.ToggleIgnoredCellHotkey.Value); };
         Settings.FilterFile.OnValueSelected = _ => FilterManager.LoadCustomFilters();
 
         return true;
@@ -69,6 +71,15 @@ public class StashieCore : BaseSettingsPlugin<StashieSettings>
         catch
         {
             // Dont actually care what happens, if you leave it on I guess dont.
+        }
+
+        try
+        {
+            IgnoredCellsOverlay.Draw();
+        }
+        catch
+        {
+            DebugWindow.LogMsg("Failed to draw ignored cell icons");
         }
     }
 
@@ -125,6 +136,8 @@ public class StashieCore : BaseSettingsPlugin<StashieSettings>
 
     public override void Tick()
     {
+        IgnoredCellsOverlay.HandleHotkey();
+
         if (!StashingRequirementsMet())
         {
             TaskRunner.Stop("Stashie_DropItemsToStash");

@@ -8,7 +8,6 @@ using ExileCore2.Shared;
 using ItemFilterLibrary;
 using Stashie.Classes;
 using static Stashie.StashieCore;
-using Vector2N = System.Numerics.Vector2;
 
 namespace Stashie.Compartments;
 
@@ -61,7 +60,7 @@ internal class FilterManager
         }
     }
 
-    public static FilterResult CheckFilters(ItemData itemData, Vector2N clickPos)
+    public static FilterResult CheckFilters(ItemData itemData, RectangleF clientRect, int invPosX, int invPosY)
     {
         foreach (var filter in Main.currentFilter)
         foreach (var subFilter in filter.Filters)
@@ -71,7 +70,7 @@ internal class FilterManager
                     continue;
 
                 if (filter.CompareItem(itemData, subFilter.CompiledQuery))
-                    return new FilterResult(subFilter, itemData, clickPos);
+                    return new FilterResult(subFilter, itemData, clientRect, invPosX, invPosY);
             }
             catch (Exception ex)
             {
@@ -99,7 +98,7 @@ internal class FilterManager
                 continue;
 
             var testItem = new ItemData(invItem.Item, Main.GameController);
-            var result = CheckFilters(testItem, invItem.GetClientRect().Center);
+            var result = CheckFilters(testItem, invItem.GetClientRect(), invItem.PosX, invItem.PosY);
             if (result != null)
                 Main.DropItems.Add(result);
         }
