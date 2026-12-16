@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using ImGuiNET;
 using Stashie.Classes;
 using static Stashie.StashieCore;
 using Vector2N = System.Numerics.Vector2;
@@ -80,8 +79,6 @@ public class StashieEditorHandler
 
         for (var parentIndex = 0; parentIndex < tempFilters.Count; parentIndex++)
         {
-            ImGui.PushID(parentIndex);
-
             var currentParent = tempFilters[parentIndex];
             if (!currentParent.MenuName.Contains(_editorGroupFilter, StringComparison.InvariantCultureIgnoreCase))
                 continue;
@@ -94,7 +91,8 @@ public class StashieEditorHandler
                     !x.RawQuery.Contains(_editorQueryContentFilter, StringComparison.InvariantCultureIgnoreCase)))
                 continue;
 
-            ImGui.BeginChild("parentFilterGroup", Vector2N.Zero, ImGuiChildFlags.Border | ImGuiChildFlags.AutoResizeY);
+            ImGui.PushID(parentIndex);
+            ImGui.BeginChild("parentFilterGroup", Vector2N.Zero, ImGuiChildFlags.Borders | ImGuiChildFlags.AutoResizeY);
 
             if (ImGui.ArrowButton("ArrowButtonUp", ImGuiDir.Up))
                 if (parentIndex > 0)
@@ -102,6 +100,8 @@ public class StashieEditorHandler
                     ResetEditingIdentifiers();
                     (tempFilters[parentIndex - 1], tempFilters[parentIndex]) =
                         (tempFilters[parentIndex], tempFilters[parentIndex - 1]);
+                    ImGui.EndChild();
+                    ImGui.PopID();
                     continue;
                 }
 
@@ -109,13 +109,12 @@ public class StashieEditorHandler
 
             ImGui.Indent();
             ImGui.InputTextWithHint("Group Name", "\"Heist Items\" etc..", ref tempFilters[parentIndex].MenuName, 200);
-            ImGui.BeginChild("parentFilterGroup", Vector2N.Zero, ImGuiChildFlags.Border | ImGuiChildFlags.AutoResizeY);
+            ImGui.BeginChild("parentFilterGroup", Vector2N.Zero, ImGuiChildFlags.Borders | ImGuiChildFlags.AutoResizeY);
 
             #region Filter Query
 
             for (var filterIndex = 0; filterIndex < tempFilters[parentIndex].Filters.Count; filterIndex++)
             {
-                ImGui.PushID(filterIndex);
                 var currentFilter = currentParent.Filters[filterIndex];
                 if (!currentFilter.FilterName.Contains(_editorQueryFilter, StringComparison.InvariantCultureIgnoreCase))
                     continue;
@@ -123,6 +122,8 @@ public class StashieEditorHandler
                 if (!currentFilter.RawQuery.Contains(_editorQueryContentFilter,
                         StringComparison.InvariantCultureIgnoreCase))
                     continue;
+
+                ImGui.PushID(filterIndex);
 
                 ImGui.InputTextWithHint("", "\"Heist Items\" etc..",
                     ref tempFilters[parentIndex].Filters[filterIndex].FilterName, 200);
@@ -189,12 +190,14 @@ public class StashieEditorHandler
             ImGui.EndChild();
             ImGui.Unindent();
 
-            if (ImGui.ArrowButton("", ImGuiDir.Down))
+            if (ImGui.ArrowButton("ArrowButtonDown", ImGuiDir.Down))
                 if (parentIndex < tempFilters.Count - 1)
                 {
                     ResetEditingIdentifiers();
                     (tempFilters[parentIndex + 1], tempFilters[parentIndex]) =
                         (tempFilters[parentIndex], tempFilters[parentIndex + 1]);
+                    ImGui.EndChild();
+                    ImGui.PopID();
                     continue;
                 }
 
