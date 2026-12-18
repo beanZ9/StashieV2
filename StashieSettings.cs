@@ -5,6 +5,7 @@ using ExileCore2.Shared.Attributes;
 using ExileCore2.Shared.Interfaces;
 using ExileCore2.Shared.Nodes;
 using Stashie.Classes;
+using Stashie.Compartments;
 
 namespace Stashie;
 
@@ -55,6 +56,13 @@ public class StashieSettings : ISettings
 
     [Menu("Show Ignored Cells", "Draws a small lock icon on every inventory slot ticked in the ignore matrix.")]
     public ToggleNode ShowIgnoredCells { get; set; } = new(false);
+
+    [Menu("Ignored Cell Icon Position", "Corner of the inventory slot the lock icon is drawn in.")]
+    public ListNode IgnoredCellIconPosition { get; set; } = new()
+    {
+        Values = [..IgnoredCellsOverlay.IconPositions],
+        Value = IgnoredCellsOverlay.BottomRight
+    };
 
     [Menu("Toggle Ignored Cell Hotkey",
         "Hover an inventory slot and press to tick/untick it in the ignore matrix.\nOver an item, toggles all cells the item covers.")]

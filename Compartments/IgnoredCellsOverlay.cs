@@ -19,6 +19,12 @@ namespace Stashie.Compartments;
 /// </summary>
 internal static class IgnoredCellsOverlay
 {
+    public const string TopLeft = "Top Left";
+    public const string TopRight = "Top Right";
+    public const string BottomLeft = "Bottom Left";
+    public const string BottomRight = "Bottom Right";
+    public static readonly string[] IconPositions = [TopLeft, TopRight, BottomLeft, BottomRight];
+
     private const int LockArcSegments = 8;
     private static readonly Color LockColor = Color.Gold;
     private static readonly Color KeyholeColor = Color.FromArgb(255, 30, 30, 30);
@@ -63,11 +69,16 @@ internal static class IgnoredCellsOverlay
         grids.Add(new Grid(rect, cells, width, height, serverInventoryIndex));
     }
 
-    /// <summary>Called every Render. Draws a small lock in the bottom-right corner of every ticked inventory slot.</summary>
+    /// <summary>Called every Render. Draws a small lock in the configured corner of every ticked inventory slot.</summary>
     public static void Draw()
     {
         if (!Main.Settings.ShowIgnoredCells)
             return;
+
+        // Unknown values fall back to the default, bottom right.
+        var position = Main.Settings.IgnoredCellIconPosition.Value;
+        var alignLeft = position is TopLeft or BottomLeft;
+        var alignTop = position is TopLeft or TopRight;
 
         foreach (var grid in VisibleGrids())
         {
@@ -84,9 +95,11 @@ internal static class IgnoredCellsOverlay
                 if (grid.Cells[y, x] == 0)
                     continue;
 
-                var cellRight = grid.Rect.X + (x + 1) * cellW;
-                var cellBottom = grid.Rect.Y + (y + 1) * cellH;
-                DrawLock(new Vector2N(cellRight - width - padding, cellBottom - height - padding), width, height);
+                var cellLeft = grid.Rect.X + x * cellW;
+                var cellTop = grid.Rect.Y + y * cellH;
+                var lockX = alignLeft ? cellLeft + padding : cellLeft + cellW - width - padding;
+                var lockY = alignTop ? cellTop + padding : cellTop + cellH - height - padding;
+                DrawLock(new Vector2N(lockX, lockY), width, height);
             }
         }
     }
