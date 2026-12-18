@@ -67,7 +67,13 @@ internal class FilterManager
             try
             {
                 if (!subFilter.AllowProcess)
+                {
+                    // Matched an 'Ignore' rule: keep the item in the inventory and skip all later rules.
+                    if (Main.Settings.IgnoreStopsEvaluation && filter.CompareItem(itemData, subFilter.CompiledQuery))
+                        return null;
+
                     continue;
+                }
 
                 if (filter.CompareItem(itemData, subFilter.CompiledQuery))
                     return new FilterResult(subFilter, itemData, clientRect, invPosX, invPosY);

@@ -50,6 +50,12 @@ public class StashieSettings : ISettings
     [Menu("Go back to the tab you were in prior to Stashing")]
     public ToggleNode BackToOriginalTab { get; set; } = new(false);
 
+    [Menu("Ignore Stops Evaluation",
+        "When an item matches a rule set to 'Ignore', keep it in the inventory and skip all later rules.\n" +
+        "Off: 'Ignore' rules are skipped and the item can still match later rules.\n" +
+        "Note: rules without an assigned tab default to 'Ignore' and will then keep the items they match.")]
+    public ToggleNode IgnoreStopsEvaluation { get; set; } = new(false);
+
     [Menu("Keep Highest TP Scroll Stack")] public ToggleNode KeepHighestTPStack { get; set; } = new(false);
 
     [Menu("Keep Highest ID Scroll Stack")] public ToggleNode KeepHighestIDStack { get; set; } = new(false);
