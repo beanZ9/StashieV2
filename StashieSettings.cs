@@ -67,7 +67,7 @@ public class StashieSettings : ISettings
     public ListNode IgnoredCellIconPosition { get; set; } = new()
     {
         Values = [..IgnoredCellsOverlay.IconPositions],
-        Value = IgnoredCellsOverlay.BottomRight
+        Value = IgnoredCellsOverlay.BottomLeft
     };
 
     [Menu("Toggle Ignored Cell Hotkey",
