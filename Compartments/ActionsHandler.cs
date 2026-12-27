@@ -24,6 +24,8 @@ internal class ActionsHandler
         DebugWindow.LogMsg("Stashie: Done. Releasing modifier keys..");
         Input.KeyUp(Keys.LControlKey);
         Input.KeyUp(Keys.LShiftKey);
+        Input.KeyUp(Keys.Left);
+        Input.KeyUp(Keys.Right);
     }
 
     public static void HandleSwitchToTabEvent(object tab)
